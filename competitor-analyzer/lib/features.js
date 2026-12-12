@@ -88,7 +88,7 @@ const FEATURES = [
   { id: 'blog', group: 'Контент і SEO', label: 'Блог / статті / новини',
     test: (p) => any(p.links, /\/(blog|news|novyny|novini|statti|stati|articles?|poradi)\b/i),
     tip: 'Ведіть блог з порадами (вибір гібрида, схеми захисту): це безкоштовний трафік з Google.' },
-  { id: 'schema_product', group: 'Контент і SEO', label: 'Розмітка Schema.org Product',
+  { id: 'schema_product', group: 'Контент і SEO', label: 'Розмітка Schema.org Product (ціна в Google)',
     test: (p) => p.productSchemaSeen,
     tip: 'Додайте розмітку Product/Offer, щоб у Google біля сайту показувались ціна й наявність.' },
   { id: 'schema_org', group: 'Контент і SEO', label: 'Розмітка Organization / LocalBusiness',

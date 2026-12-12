@@ -250,6 +250,8 @@ async function extractPrice(page) {
         }
       } catch { /* */ }
     }
+    // розмітка Product у форматі microdata (Horoshop, OpenCart) — Google теж її читає
+    if (document.querySelector('[itemtype*="schema.org/Product" i]')) out.hasProductSchema = true;
     // 2) мета-теги / мікророзмітка
     if (!out.price) {
       const m = document.querySelector('meta[property="product:price:amount"], meta[itemprop="price"], [itemprop="price"]');
