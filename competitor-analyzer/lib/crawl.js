@@ -64,10 +64,19 @@ async function openPage(page, url, opts) {
     page.off('response', onResp);
   }
   const loadMs = Date.now() - t0;
-  const timing = await page.evaluate(() => {
+  // Час рахуємо з даних самого браузера (Navigation Timing + LCP), а не секундоміром:
+  // секундомір враховував би JS-перевірку від ботів і очікування фонових скриптів,
+  // яких реальний відвідувач не чекає.
+  const timing = await page.evaluate(() => new Promise((res) => {
     const n = performance.getEntriesByType('navigation')[0];
-    return n ? { ttfb: Math.round(n.responseStart), dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd) } : null;
-  }).catch(() => null);
+    if (!n) return res(null);
+    let lcp = null;
+    try {
+      new PerformanceObserver((l) => { const e = l.getEntries(); lcp = Math.round(e[e.length - 1].startTime); })
+        .observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch { /* старий браузер */ }
+    setTimeout(() => res({ ttfb: Math.round(n.responseStart), dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd), lcp }), 500);
+  })).catch(() => null);
   return { status, reqs, bytes, loadMs, timing, finalUrl: page.url() };
 }
 

@@ -109,7 +109,8 @@ function techTable(results) {
   ${row('Оновлено за 30 днів', (r) => fmt(r.sitemap.fresh30))}
   ${row('Статей у блозі (sitemap)', (r) => fmt(r.sitemap.blogUrls))}
   ${row('Найбільші розділи', (r) => r.sitemap.topSections.slice(0, 4).map(([k, v]) => `${esc(k)}: ${v}`).join('<br>') || '—')}
-  ${row('Завантаження головної', (r) => `<span class="${r.perf.loadMs > 8000 ? 'warn' : ''}">${(r.perf.loadMs / 1000).toFixed(1)} с</span>`)}
+  ${row('Головний блок видно через (LCP)', (r) => { const v = r.perf.timing && r.perf.timing.lcp; return v ? `<span class="${v > 2500 ? 'warn' : ''}">${(v / 1000).toFixed(1)} с</span>` : '—'; })}
+  ${row('Повне завантаження', (r) => { const v = r.perf.timing && r.perf.timing.load; return v ? `${(v / 1000).toFixed(1)} с` : '—'; })}
   ${row('Запитів / вага', (r) => `${r.perf.requests} / ${r.perf.kb ? fmt(r.perf.kb) + ' КБ' : '?'}`)}
   ${row('Слів на головній', (r) => fmt(r.seo.wordCount))}
   ${row('Мови (hreflang)', (r) => esc(r.seo.hreflangs.join(', ') || r.seo.lang || '—'))}
@@ -195,6 +196,7 @@ ${featureMatrix(results)}
 
 <h2>SEO, контент і швидкість</h2>
 ${techTable(results)}
+<p class="note">LCP — коли відвідувач бачить головний блок сторінки; Google вважає добрим до 2,5 с. Заміри з сервера на швидкому каналі: на телефоні з 4G усе буде повільніше, але співвідношення між сайтами зберігається.</p>
 
 <h2>Розвідка реклами й трафіку</h2>
 ${intelLinks(results)}
