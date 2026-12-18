@@ -1,0 +1,53 @@
+{
+  "mySite": {
+    "name": "HIMAGROSEM",
+    "url": "https://himagrosem.com.ua/"
+  },
+  "competitors": [
+    {
+      "name": "Agrobona",
+      "url": "https://agrobona.com.ua/"
+    },
+    {
+      "name": "Agrovestor",
+      "url": "https://agrovestor.com.ua/"
+    },
+    {
+      "name": "Агроексперт",
+      "url": "https://agroexp.com.ua/"
+    },
+    {
+      "name": "Агроток",
+      "url": "https://agrotok.in.ua/"
+    }
+  ],
+  "watchlist": [
+    {
+      "name": "Соняшник НС Х 7902",
+      "query": "7902"
+    },
+    {
+      "name": "Соняшник Тор 7+",
+      "query": "Тор 7"
+    },
+    {
+      "name": "Соняшник Сузука HTS",
+      "query": "Сузука"
+    },
+    {
+      "name": "Соняшник НС Х 6045",
+      "query": "6045"
+    },
+    {
+      "name": "Соняшник Хайсан 238",
+      "query": "Хайсан 238"
+    }
+  ],
+  "options": {
+    "delayMs": 1500,
+    "maxSitemapFiles": 15,
+    "respectRobotsTxt": true,
+    "pageTimeoutMs": 45000,
+    "outputDir": "reports"
+  }
+}
